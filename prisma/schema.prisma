@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  email    String @unique
+  name     String
+  password String
+}
+
+model Player {
+  id        String       @unique @default(uuid())
+  name      String
+  createdAt DateTime     @default(now())
+  games     GamePlayer[]
+}
+
+model Game {
+  id        String       @unique @default(uuid())
+  players   GamePlayer[]
+  lastMove  DateTime?
+  createdAt DateTime     @default(now())
+}
+
+model GamePlayer {
+  id       String @unique @default(uuid())
+  player   Player @relation(fields: [playerId], references: [id])
+  playerId String
+  game     Game   @relation(fields: [gameId], references: [id])
+  gameId   String
+}
